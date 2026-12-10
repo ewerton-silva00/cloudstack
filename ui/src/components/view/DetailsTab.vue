@@ -144,6 +144,11 @@
           <div v-else-if="$route.meta.name === 'kubernetes' && item === 'cniconfigname'">
               <router-link :to="{ path: '/cniconfiguration/' + dataResource.cniconfigurationid }">{{ dataResource.cniconfigname }}</router-link>
           </div>
+          <user-data-details
+            v-else-if="item === 'userdatadetails'"
+            :userDataDetails="dataResource.userdatadetails"
+            :sensitiveParams="dataResource.userdatasensitiveparams"
+            :virtualMachineId="dataResource.id" />
           <div v-else-if="item === 'allowedroletypes' && Array.isArray(dataResource[item])">
             {{ dataResource[item].join(', ') }}
           </div>
@@ -262,6 +267,7 @@ import VmwareData from './VmwareData'
 import ObjectListTable from '@/components/view/ObjectListTable'
 import ExternalConfigurationDetails from '@/views/extension/ExternalConfigurationDetails'
 import TooltipButton from '@/components/widgets/TooltipButton'
+import UserDataDetails from '@/components/view/UserDataDetails'
 import { genericCompare } from '@/utils/sort'
 import CodeHighlight from 'vue-code-highlight/src/CodeHighlight.vue'
 import 'vue-code-highlight/themes/prism-okaidia.css'
@@ -275,6 +281,7 @@ export default {
     ObjectListTable,
     ExternalConfigurationDetails,
     TooltipButton,
+    UserDataDetails,
     CodeHighlight
   },
   props: {

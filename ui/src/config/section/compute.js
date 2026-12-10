@@ -1262,7 +1262,7 @@ export default {
         return fields
       },
       resourceType: 'UserData',
-      details: ['id', 'name', 'userdata', 'account', 'domain', 'params'],
+      details: ['id', 'name', 'userdata', 'account', 'domain', 'params', 'sensitiveparams'],
       related: [{
         name: 'vm',
         title: 'label.instances',
@@ -1345,7 +1345,7 @@ export default {
         return fields
       },
       resourceType: 'UserData',
-      details: ['id', 'name', 'userdata', 'account', 'domain', 'params'],
+      details: ['id', 'name', 'userdata', 'account', 'domain', 'params', 'sensitiveparams'],
       related: [{
         name: 'vm',
         title: 'label.instances',
